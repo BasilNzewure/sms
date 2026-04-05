@@ -1,0 +1,194 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <ul class="nav nav-tabs" id="profileTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="personal-tab" data-bs-toggle="tab" data-bs-target="#personal" type="button" role="tab">
+                Personal Information
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="academic-tab" data-bs-toggle="tab" data-bs-target="#academic" type="button" role="tab">
+                Academic Information
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact" type="button" role="tab">
+                Contact Details
+            </button>
+        </li>
+    </ul>
+    
+    <div class="tab-content" id="profileTabsContent">
+        <!-- Personal Information Tab -->
+        <div class="tab-pane fade show active" id="personal" role="tabpanel">
+            <div class="card mt-3">
+                <div class="card-body">
+                    <div class="text-center mb-4">
+                        {% if student.profile_image %}
+                            <img src="{{ student.profile_image.url }}" alt="Profile" class="rounded-circle mb-3" style="width: 150px; height: 150px; object-fit: cover;">
+                        {% else %}
+                            <div class="rounded-circle mb-3 d-flex align-items-center justify-content-center" style="width: 150px; height: 150px; background-color: #e9ecef; margin: 0 auto;">
+                                <span class="text-muted" style="font-size: 48px;">👤</span>
+                            </div>
+                        {% endif %}
+                        <h3>{{ student.first_name }} {{ student.last_name }}</h3>
+                        <p class="text-muted">Student ID: {{ student.student_id }}</p>
+                    </div>
+                    
+                    <form method="POST" enctype="multipart/form-data">
+                        {% csrf_token %}
+                        
+                        <h5 class="mb-3">Personal Details</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">First Name</label>
+                                <input type="text" name="first_name" class="form-control" value="{{ student.first_name }}">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Last Name</label>
+                                <input type="text" name="last_name" class="form-control" value="{{ student.last_name }}">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Profile Image</label>
+                            <input type="file" name="profile_image" class="form-control" accept="image/*">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Nationality</label>
+                            <input type="text" name="nationality" class="form-control" value="{{ student.nationality }}">
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Employment Status</label>
+                            <select name="employment_status" class="form-select">
+                                <option value="employed" {% if student.employment_status == 'employed' %}selected{% endif %}>Employed</option>
+                                <option value="unemployed" {% if student.employment_status == 'unemployed' %}selected{% endif %}>Unemployed</option>
+                                <option value="self-employed" {% if student.employment_status == 'self-employed' %}selected{% endif %}>Self-Employed</option>
+                                <option value="student" {% if student.employment_status == 'student' %}selected{% endif %}>Student</option>
+                            </select>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Update Personal Information</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Academic Information Tab -->
+        <div class="tab-pane fade" id="academic" role="tabpanel">
+            <div class="card mt-3">
+                <div class="card-body">
+                    <form method="POST">
+                        {% csrf_token %}
+                        
+                        <h5 class="mb-3">Academic Details</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Course</label>
+                                <input type="text" class="form-control" value="{{ student.course.Course_Name }}" readonly>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Course Category</label>
+                                <input type="text" class="form-control" value="{{ student.course.category.name }}" readonly>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Batch</label>
+                                <input type="text" name="batch" class="form-control" value="{{ student.batch }}">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Student ID</label>
+                                <input type="text" class="form-control" value="{{ student.student_id }}" readonly>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Date of Admission</label>
+                                <input type="date" name="date_of_admission" class="form-control" value="{{ student.date_of_admission|date:'Y-m-d' }}">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Date of Graduation</label>
+                                <input type="date" name="graduation_date" class="form-control" value="{{ student.graduation_date|date:'Y-m-d'|default:'' }}">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Update Academic Information</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Contact Details Tab -->
+        <div class="tab-pane fade" id="contact" role="tabpanel">
+            <div class="card mt-3">
+                <div class="card-body">
+                    <form method="POST">
+                        {% csrf_token %}
+                        
+                        <h5 class="mb-3">Contact Details</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Email Address</label>
+                                <input type="email" class="form-control" value="{{ student.email }}" readonly>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Phone Number</label>
+                                <input type="tel" name="phone" class="form-control" value="{{ student.phone }}">
+                            </div>
+                        </div>
+                        
+                        <h5 class="mb-3 mt-4">Address Information</h5>
+                        <div class="mb-3">
+                            <label class="form-label">Address</label>
+                            <input type="text" name="address" class="form-control" value="{{ student.address }}">
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">City</label>
+                                <input type="text" name="city" class="form-control" value="{{ student.city }}">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">State</label>
+                                <input type="text" name="state" class="form-control" value="{{ student.state }}">
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Zip Code</label>
+                                <input type="text" name="zip_code" class="form-control" value="{{ student.zip_code }}">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Country</label>
+                                <input type="text" name="country" class="form-control" value="{{ student.country }}">
+                            </div>
+                        </div>
+                        
+                        <h5 class="mb-3 mt-4">Reference Information</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Reference</label>
+                                <input type="text" name="reference" class="form-control" value="{{ student.reference }}">
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label">Reference Number</label>
+                                <input type="text" name="reference_number" class="form-control" value="{{ student.reference_number }}">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">Update Contact Information</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

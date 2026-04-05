@@ -1,0 +1,268 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .register-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 40px 0;
+    }
+    .register-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        overflow: hidden;
+        max-width: 800px;
+        width: 100%;
+    }
+    .register-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 30px;
+        text-align: center;
+    }
+    .register-header h3 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 600;
+    }
+    .register-header p {
+        margin: 10px 0 0;
+        opacity: 0.9;
+    }
+    .register-body {
+        padding: 30px;
+    }
+    .form-control, .form-select {
+        border: 2px solid #e0e0e0;
+        border-radius: 10px;
+        padding: 12px 15px;
+        font-size: 15px;
+        transition: all 0.3s ease;
+    }
+    .form-control:focus, .form-select:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    .form-label {
+        font-weight: 500;
+        color: #333;
+        margin-bottom: 8px;
+    }
+    .btn-register {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 10px;
+        padding: 14px 30px;
+        font-size: 16px;
+        font-weight: 600;
+        color: white;
+        transition: all 0.3s ease;
+    }
+    .btn-register:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    }
+    .register-footer {
+        text-align: center;
+        padding: 0 30px 30px;
+    }
+    .register-footer a {
+        color: #667eea;
+        font-weight: 500;
+        text-decoration: none;
+    }
+    .register-footer a:hover {
+        text-decoration: underline;
+    }
+    .section-title {
+        color: #667eea;
+        font-size: 18px;
+        font-weight: 600;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid #667eea;
+    }
+</style>
+
+<div class="register-container">
+    <div class="register-card">
+        <div class="register-header">
+            <h3>Student Registration</h3>
+            <p>Create your student account to get started.</p>
+        </div>
+        <div class="register-body">
+            <form method="POST" class="needs-validation" novalidate>
+                {% csrf_token %}
+                
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger" style="border-radius: 10px;">
+                        {% for error in form.non_field_errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                
+                <h5 class="section-title">Account Information</h5>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_username" class="form-label">Username</label>
+                        <input type="text" name="username" class="form-control" id="id_username" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_email" class="form-label">Email</label>
+                        <input type="email" name="email" class="form-control" id="id_email" required>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_password1" class="form-label">Password</label>
+                        <input type="password" name="password1" class="form-control" id="id_password1" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_password2" class="form-label">Confirm Password</label>
+                        <input type="password" name="password2" class="form-control" id="id_password2" required>
+                    </div>
+                </div>
+                
+                <h5 class="section-title">Personal Information</h5>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_first_name" class="form-label">First Name</label>
+                        <input type="text" name="first_name" class="form-control" id="id_first_name" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_last_name" class="form-label">Last Name</label>
+                        <input type="text" name="last_name" class="form-control" id="id_last_name" required>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_phone" class="form-label">Phone</label>
+                        <input type="text" name="phone" class="form-control" id="id_phone" required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_nationality" class="form-label">Nationality</label>
+                        <input type="text" name="nationality" class="form-control" id="id_nationality" required>
+                    </div>
+                </div>
+                
+                <h5 class="section-title">Academic Information</h5>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_course" class="form-label">Course</label>
+                        <select name="course" class="form-select" id="id_course" required>
+                            <option value="">Select a course</option>
+                            {% for course in courses %}
+                                <option value="{{ course.id }}">{{ course.Course_Name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_batch" class="form-label">Batch</label>
+                        <select name="batch" class="form-control" id="id_batch" required>
+                            <option value="">Select a course first</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <h5 class="section-title">Address Information</h5>
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label for="id_address" class="form-label">Address</label>
+                        <textarea name="address" class="form-control" id="id_address" rows="2" required></textarea>
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="id_city" class="form-label">City</label>
+                        <input type="text" name="city" class="form-control" id="id_city" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="id_state" class="form-label">State</label>
+                        <input type="text" name="state" class="form-control" id="id_state" required>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="id_zip_code" class="form-label">Zip Code</label>
+                        <input type="text" name="zip_code" class="form-control" id="id_zip_code" required>
+                    </div>
+                </div>
+                
+                <h5 class="section-title">Additional Information</h5>
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="id_reference" class="form-label">Reference (Optional)</label>
+                        <input type="text" name="reference" class="form-control" id="id_reference">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="id_reference_number" class="form-label">Reference Number (Optional)</label>
+                        <input type="text" name="reference_number" class="form-control" id="id_reference_number">
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label for="id_employment_status" class="form-label">Employment Status</label>
+                        <select name="employment_status" class="form-select" id="id_employment_status" required>
+                            <option value="">Select status</option>
+                            <option value="employed">Employed</option>
+                            <option value="unemployed">Unemployed</option>
+                            <option value="self-employed">Self-Employed</option>
+                            <option value="student">Student</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="d-grid mt-4">
+                    <button type="submit" class="btn btn-register">Create Account</button>
+                </div>
+            </form>
+        </div>
+        <div class="register-footer">
+            <p>Already have an account? <a href="{% url 'students:student_login' %}">Login here</a></p>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('id_course').addEventListener('change', function() {
+    const courseId = this.value;
+    const batchSelect = document.getElementById('id_batch');
+    
+    // Clear existing options
+    batchSelect.innerHTML = '<option value="">Loading...</option>';
+    
+    if (!courseId) {
+        batchSelect.innerHTML = '<option value="">Select a course first</option>';
+        return;
+    }
+    
+    // Fetch batches for selected course
+    fetch(`/students/get-batches/?course_id=${courseId}`)
+        .then(response => response.json())
+        .then(data => {
+            batchSelect.innerHTML = '<option value="">Select a batch</option>';
+            if (data.length === 0) {
+                batchSelect.innerHTML = '<option value="">No batches available for this course</option>';
+            } else {
+                data.forEach(batch => {
+                    const option = document.createElement('option');
+                    option.value = batch.id;
+                    option.textContent = batch.name;
+                    batchSelect.appendChild(option);
+                });
+            }
+        })
+        .catch(error => {
+            console.error('Error loading batches:', error);
+            batchSelect.innerHTML = '<option value="">Error loading batches</option>';
+        });
+});
+</script>
+{% endblock %}

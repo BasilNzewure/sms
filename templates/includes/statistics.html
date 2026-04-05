@@ -1,0 +1,60 @@
+
+{% load static %}
+
+ {% for s in stat %}
+<section class="stats">
+<div class="container">
+    <div class="row justify-content-center my-5">
+        <h3 class="text-center text-light my-3"> Our Learning Excellence by the Numbers </h3>
+        <div class="col col-md-2 col-lg-2">
+            <div class="card my-3">
+                <div class="card-body">
+                    <h3 class="text-center text-light"> {{ s.years_in_existence }}+ </h3>
+                    <span> Years Of Service </span>
+                </div>
+            </div>
+        </div>
+       
+        <div class="col col-md-2 col-lg-2">
+            <div class="card my-3">
+                <div class="card-body" >
+                    <h3 class="text-center text-light"> {{ s.students_count }}+</h3>
+                    <span>Students Trained</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col col-md-2 col-lg-2">
+            <div class="card my-3">
+                <div class="card-body">
+                    <h3 class="text-center text-light"> {{s.on_time_batch}}% </h3>
+                    <span>  On-Time Batch </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col col-md-2 col-lg-2">
+            <div class="card my-3">
+                <div class="card-body">
+                    <h3 class="text-center text-light"> {{s.certified_trainers}}+ </h3>
+                    <span> Certified Trainers </span>
+                </div>
+            </div>
+        </div>
+
+        <div class="col col-md-2 col-lg-2">
+            <div class="card my-3">
+                <div class="card-body">
+                    <h3 class="text-center text-light"> {{s.course_count }}+ </h3>
+                    <span class="span-content"> Courses  </span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+</section>
+ {% endfor %}
+
+
+

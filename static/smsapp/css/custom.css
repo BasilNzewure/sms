@@ -1,0 +1,25 @@
+body{
+    margin: 0px;
+    padding: 0px;
+    background-color: cadetblue;
+}
+
+.card-body{
+    width: 100px;
+    height: 50px;
+    padding: 1px;
+    background-color: yellow;
+    align-items: center;
+    justify-content: center;
+    margin-top: 0px;
+}
+
+.stats-wrapper{
+    background-color: blue;
+}
+
+.courses{
+    width: 100%;
+    background-color: black;
+}
+

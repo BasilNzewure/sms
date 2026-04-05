@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<style>
+    .login-container {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+    .login-card {
+        background: white;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        overflow: hidden;
+        max-width: 450px;
+        width: 100%;
+    }
+    .login-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 40px 30px;
+        text-align: center;
+        /* background-image: url('/media/photo/students/Basil_Isaac_Nzewure.png'); */
+    }
+    .login-header h3 {
+        margin: 0;
+        font-size: 28px;
+        font-weight: 600;
+    }
+    .login-header p {
+        margin: 10px 0 0;
+        opacity: 0.9;
+    }
+    .login-body {
+        padding: 40px 30px;
+    }
+    .form-control {
+        border: 2px solid #e0e0e0;
+        border-top-right-radius: 50px;
+        padding: 12px 15px;
+        font-size: 15px;
+        transition: all 0.3s ease;
+    }
+    .form-control:focus {
+        border-color: cadetblue;
+        box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    }
+    .btn-login {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 10px;
+        padding: 14px;
+        font-size: 16px;
+        font-weight: 600;
+        color: white;
+        transition: all 0.3s ease;
+    }
+    .btn-login:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    }
+    .form-label {
+        font-weight: 500;
+        color: #333;
+        margin-bottom: 5px;
+    }
+    .login-footer {
+        text-align: center;
+        padding: 0 30px 30px;
+    }
+    .login-footer a {
+        color: #667eea;
+        font-weight: 500;
+        text-decoration: none;
+    }
+    .login-footer a:hover {
+        text-decoration: underline;
+    }
+    .input-group-text {
+        background: transparent;
+        border-left: none;
+    }
+    .form-control.with-icon {
+        border-right: none;
+    }
+</style>
+
+<div class="login-container">
+    <div class="login-card">
+        <div class="login-header">
+            <h3>Student Portal</h3>
+            <p>Welcome back! Please login to continue.</p>
+        </div>
+        <div class="login-body">
+            <form method="POST">
+                {% csrf_token %}
+                
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger" style="border-radius: 10px;">
+                        {% for error in form.non_field_errors %}
+                            {{ error }}
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                
+                <div class="mb-4">
+                    <label for="id_username" class="form-label">Username</label>
+                    <input type="text" name="username" class="form-control" id="id_username" placeholder="Enter your username" required>
+                </div>
+                
+                <div class="mb-4">
+                    <label for="id_password" class="form-label">Password</label>
+                    <input type="password" name="password" class="form-control" id="id_password" placeholder="Enter your password" required>
+                </div>
+                
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-login">Sign In</button>
+                </div>
+            </form>
+        </div>
+        <div class="login-footer">
+            <p>Don't have an account? <a href="{% url 'students:student_registration' %}">Register here</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}

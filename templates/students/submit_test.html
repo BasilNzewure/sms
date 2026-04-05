@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-primary text-white">
+            <h4>Submit Test: {{ test.title }}</h4>
+        </div>
+        <div class="card-body">
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <p><strong>Course:</strong> {{ test.course.Course_Name }}</p>
+                    <p><strong>Description:</strong> {{ test.description|default:"No description available" }}</p>
+                </div>
+                <div class="col-md-6">
+                    <p><strong>Maximum Score:</strong> {{ test.max_score }}</p>
+                    <p><strong>Due Date:</strong> {% if test.due_date %}{{ test.due_date|date:"F d, Y" }}{% else %}No due date{% endif %}</p>
+                </div>
+            </div>
+            
+            {% if student_test %}
+                <div class="alert alert-info">
+                    <h5>Test Status: {{ student_test.get_status_display }}</h5>
+                    {% if student_test.submitted_at %}
+                        <p>Submitted on: {{ student_test.submitted_at|date:"F d, Y, g:i a" }}</p>
+                    {% endif %}
+                    
+                    {% if student_test.status == 'graded' %}
+                        <hr>
+                        <h5>Your Score</h5>
+                        <p><strong>Score:</strong> {{ student_test.score }}</p>
+                        {% if student_test.feedback %}
+                            <p><strong>Feedback:</strong></p>
+                            <p>{{ student_test.feedback|linebreaks }}</p>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            {% endif %}
+            
+            {% if can_submit %}
+                <form method="POST" enctype="multipart/form-data" class="mt-4">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label for="id_answer_file" class="form-label">Upload Your Answer File</label>
+                        <input type="file" name="answer_file" class="form-control" id="id_answer_file" required accept=".pdf,.doc,.docx,.txt,.zip">
+                        <div class="form-text">Accepted formats: PDF, DOC, DOCX, TXT, ZIP</div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label for="id_notes" class="form-label">Additional Notes (Optional)</label>
+                        <textarea name="notes" class="form-control" id="id_notes" rows="4" placeholder="Add any notes about your submission..."></textarea>
+                    </div>
+                    
+                    <div class="alert alert-warning">
+                        <strong>Important:</strong> Once you submit, you cannot change your answers. Please make sure you have attached the correct file before submitting.
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-lg">Submit Test</button>
+                </form>
+            {% else %}
+                <div class="alert alert-warning">
+                    <p>You cannot submit this test at this time.</p>
+                    {% if test.due_date and test.due_date < today %}
+                        <p>The due date for this test has passed.</p>
+                    {% endif %}
+                </div>
+            {% endif %}
+            
+            <div class="mt-4">
+                <a href="{% url 'students:student_dashboard' %}" class="btn btn-secondary">Back to Dashboard</a>
+                {% if test.test_file %}
+                    <a href="{{ test.test_file.url }}" class="btn btn-info" download>Download Test File</a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block content %}
+    <div class="container">
+        <div class="row my-3 align-items-center justify-contents-center">
+            {% for c in course %}
+            <div class="col col-md-3 col-lg-3">
+            <div class="card my-2">
+                <div class="card-body">
+                    <!-- <h2> Courses </h2> -->
+                    <a href="{% url 'course:course_detail' 1 %}"><img src="{{ c.course_image.url }}" alt="Bin Binary Technologies" width="200" height="200" class="d-block mx-auto"> </a>
+                    <a href="{% url 'course:course_detail' 1 %}"><h6 style="text-align: center;"> {{ c.Course_Name }} </h6></a>
+                    <h5> Category: {{ c.Category }} </h5>
+                    <h6 style="text-align: center;"> Mode Of Delivery: {{ c.get_Mode_display }}</h6>
+                    <!-- <h6> {{ c.Course_Id }}</h6> -->
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    </div>
+    {% endblock %}
+    

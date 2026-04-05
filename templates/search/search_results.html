@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">Search Results for "{{ query }}"</h2>
+    
+    {% if courses or certifications or categories %}
+        {% if courses %}
+        <div class="mb-5">
+            <h3>Courses</h3>
+            <div class="row">
+                {% for course in courses %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <img src="{{ course.course_image.url }}" class="card-img-top" alt="{{ course.Course_Name }}">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ course.Course_Name }}</h5>
+                            <p class="card-text">{{ course.Title }}</p>
+                            <p class="card-text"><small class="text-muted">{{ course.Category }}</small></p>
+                            {% if course.slug %}
+                            <a href="{% url 'course:course_detail' course.slug %}" class="btn btn-primary">View Details</a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        
+        {% if certifications %}
+        <div class="mb-5">
+            <h3>Certifications</h3>
+            <div class="row">
+                {% for cert in certifications %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <img src="{{ cert.logo.url }}" class="card-img-top" alt="{{ cert.name }}">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ cert.name }}</h5>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        
+        {% if categories %}
+        <div class="mb-5">
+            <h3>Categories</h3>
+            <div class="row">
+                {% for category in categories %}
+                <div class="col-md-4 mb-4">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ category.Category_Name }}</h5>
+                            <p class="card-text">{{ category.Description|truncatewords:20 }}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+    {% else %}
+        <div class="alert alert-info">
+            No results found for "{{ query }}". Please try different keywords.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
